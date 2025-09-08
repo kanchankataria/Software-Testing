@@ -1,0 +1,57 @@
+def classify_triangle(a, b, c):
+    """ Classify a triangle given side lengths a, b, c."""
+
+    # Sort sides so that c is always the largest
+    sides = sorted([a, b, c])
+    a, b, c = sides[0], sides[1], sides[2]
+
+    # Check for a valid triangle
+    if a + b <= c:
+        return "Not a triangle"
+
+    # Check for equilateral
+    if a == b == c:
+        return "Equilateral"
+
+    # Check for isosceles or scalene
+    if a == b or b == c or a == c:
+        triangle_type = "Isosceles"
+    else:
+        triangle_type = "Scalene"
+
+    # Check for right triangle (with tolerance for float comparisons)
+    if abs(a * a + b * b - c * c) < 1e-6:
+        return triangle_type + " and Right"
+    else:
+        return triangle_type
+
+
+
+# Unit Tests
+
+import unittest
+
+class TestTriangles(unittest.TestCase):
+
+    def test_equilateral(self):
+        self.assertEqual(classify_triangle(3, 3, 3), "Equilateral")
+
+    def test_isosceles(self):
+        self.assertEqual(classify_triangle(5, 5, 3), "Isosceles")
+
+    def test_scalene(self):
+        self.assertEqual(classify_triangle(4, 5, 6), "Scalene")
+
+    def test_right_scalene(self):
+        self.assertEqual(classify_triangle(3, 4, 5), "Scalene and Right")
+
+    def test_right_isosceles(self):
+        self.assertEqual(classify_triangle(1, 1, 2**0.5), "Isosceles and Right")
+
+    def test_invalid_triangle(self):
+        self.assertEqual(classify_triangle(1, 2, 3), "Not a triangle")
+
+
+# Run tests when this file is executed
+if __name__ == "__main__":
+    unittest.main()
